@@ -17,7 +17,7 @@ function authenticate($user, $passwd) {
         $result = $statement->execute();
 
         $row = $statement->fetch();
-        $dbh=null;
+        $dbh = null;
         return $row[0];
     }catch (PDOException $e) {
         print "Error!" . $e->getMessage() . "<br/>";

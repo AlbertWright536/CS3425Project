@@ -26,7 +26,7 @@ function get_accounts($user)
         //TODO: replace ??? to connect to the database
         $dbh = connectDB();
 
-        $statement = $dbh->prepare("SELECT account_no, balance FROM lab8_accounts where username = :username ");
+        $statement = $dbh->prepare("SELECT account_no, balance FROM Customer where username = :username ");
         //TODO: replace ??? to bind the username parameter and execute the statement
         $statement-> bindParam(":username", $user);
         //$statement->???;

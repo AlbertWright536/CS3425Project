@@ -9,7 +9,7 @@
 
             $_SESSION["username"] = $_POST["username"];
             
-            header("Location: https://classdb.it.mtu.edu/~albertw/main.php");
+            header("Location: https://classdb.it.mtu.edu/~albertw/mainCourseProject.php");
             exit;
         } else {
             echo "<p style='color:red'>";
