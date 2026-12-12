@@ -5,7 +5,7 @@ require_once "bankoperations.php";
 //session_start();
 
 if (!isset($_SESSION["username"])) {
-    header("Location: login.php");
+    header("Location: loginCourseProject.php");
     exit;
 }
 
@@ -36,9 +36,7 @@ if (isset($_POST["Accounts"])) {
     </form>
 
     <p>
-        Welcome to our online minibank! <br>
-        We can help you transfer money or display your accounts. <br>
-        What would you like to do? Please click one of the buttons.
+        Welcome to our online store! <br>
     </p>
 
     <form method="post">
