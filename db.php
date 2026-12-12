@@ -11,7 +11,7 @@ function authenticate($user, $passwd) {
     try {
         $dbh = connectDB();
         $hashed = hash('sha256', $passwd); //Use PHP's hash function, same as sha2()
-        $statement = $dbh->prepare("SELECT count(*) FROM lab8_customer " . "where username = :username and password = :password;");
+        $statement = $dbh->prepare("SELECT count(*) FROM Customer " . "where username = :username and password = :password;");
         $statement->bindParam(":username", $user);
         $statement->bindParam(":password", $hashed);
         $result = $statement->execute();
@@ -20,6 +20,64 @@ function authenticate($user, $passwd) {
         $dbh = null;
         return $row[0];
     }catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
+
+function createNewAccount($user, $passwd, $passwd2, $first_name, $last_name, $email, $shipping_address) {
+    try {
+        $dbh = connectDB();
+        if ($passwd != $passwd2) {
+            return "Passwords do not match"
+        }
+        $hashed = hash('sha256', $passwd);
+        $statement = $dbh -> prepare ("SELECT count(*) FROM Customer" . "where username = :username");
+        $statement -> bindParam("username", $user);
+        $result = $statement -> execute();
+        $test = $statement -> fetch();
+        if ($test != 0) {
+            return "Account already exists with this username"
+        }
+        $statement = $dbh -> prepare ("SELECT count(*) FROM Customer");
+        $result = $statement -> execute();
+        $count = $statement -> fetch();
+
+        $statement = $dbh -> prepare ("INSERT INTO Customer (customer_id, username, password_hash, first_name, last_name, email, shipping_address)" . "VALUES (C:count, :username, :password, :firstName, :lastName, :email, :shipping")
+        $statement -> bindParam("count", $count);
+        $statement -> bindParam("username", $user);
+        $statement -> bindParam("password", $hashed);
+        $statement -> bindParam("firstName", $first_name);
+        $statement -> bindParam("lastName", $last_name);
+        $statement -> bindParam("email", $email);
+        $statement -> bindParam("shipping", $shipping_address);
+        $statement -> execute();
+        return "Account created"
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
+
+function changePassword($user, $oldPassword, $newPassword1, $newPassword2) {
+    try {
+        $dbh = connectDB();
+        if ($newPassword1 != $newPassword2) {
+            return "Passwords do not match"
+        }
+        
+        $hashed = hash('sha256', $oldPassword);
+        $statement = $dbh -> prepare ("SELECT count(*) FROM Customer" . "where username = :username and password = :password");
+        $statement -> bindParam("username", $user);
+        $statement -> bindParam("password", $hashed);
+        $result = $statement -> execute();
+        $test = $statement -> fetch();
+        if ($test != 1) {
+            return "Incorrect Username or Password"
+        }
+    
+        //Code correct implementation for new passwords match and count is also correct
+    } catch (PDOException $e) {
         print "Error!" . $e->getMessage() . "<br/>";
         die();
     }
