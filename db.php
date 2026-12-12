@@ -29,7 +29,7 @@ function createNewAccount($user, $passwd, $passwd2, $first_name, $last_name, $em
     try {
         $dbh = connectDB();
         if ($passwd != $passwd2) {
-            return "Passwords do not match"
+            return "Passwords do not match";
         }
         $hashed = hash('sha256', $passwd);
         $statement = $dbh -> prepare ("SELECT count(*) FROM Customer" . "where username = :username");
@@ -37,7 +37,7 @@ function createNewAccount($user, $passwd, $passwd2, $first_name, $last_name, $em
         $result = $statement -> execute();
         $test = $statement -> fetch();
         if ($test != 0) {
-            return "Account already exists with this username"
+            return "Account already exists with this username";
         }
         $statement = $dbh -> prepare ("SELECT count(*) FROM Customer");
         $result = $statement -> execute();
@@ -52,7 +52,7 @@ function createNewAccount($user, $passwd, $passwd2, $first_name, $last_name, $em
         $statement -> bindParam("email", $email);
         $statement -> bindParam("shipping", $shipping_address);
         $statement -> execute();
-        return "Account created"
+        return 1;
     } catch (PDOException $e) {
         print "Error!" . $e->getMessage() . "<br/>";
         die();
@@ -73,10 +73,13 @@ function changePassword($user, $oldPassword, $newPassword1, $newPassword2) {
         $result = $statement -> execute();
         $test = $statement -> fetch();
         if ($test != 1) {
-            return "Incorrect Username or Password"
+            return "Incorrect Username or Password";
         }
-    
-        //Code correct implementation for new passwords match and count is also correct
+        $hashNew = hash('sha256', $newPassword1);
+        $statement = $dbh -> prepare ("UPDATE Customer SET password = :password" ."where username = :username");
+        $statement -> bindParam("username", $user);
+        $statement -> bindParam("password", $hashNew);
+        return 1;
     } catch (PDOException $e) {
         print "Error!" . $e->getMessage() . "<br/>";
         die();
