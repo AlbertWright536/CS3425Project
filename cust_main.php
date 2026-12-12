@@ -1,12 +1,11 @@
 <?php
 require_once "db.php";
-require_once "bankoperations.php";
+require_once "common.php";
 
 //session_start();
 
 if (!isset($_SESSION["username"])) {
-    header("Location: loginCourseProject.php");
-    exit;
+    
 }
 
 if (isset($_POST["logout"])) {
@@ -18,11 +17,6 @@ if (isset($_POST["logout"])) {
 }
 
 echo "Welcome " . htmlspecialchars($_SESSION["username"]);
-
-if (isset($_POST["Accounts"])) {
-    $accounts = get_accounts($_SESSION["username"]);
-}
-
 
 ?>
 
@@ -39,47 +33,29 @@ if (isset($_POST["Accounts"])) {
         Welcome to our online store! <br>
     </p>
 
-    <form method="post">
-        <input type="submit" name="Transfer" value="Transfer">
-        <input type="submit" name="Accounts" value="Accounts">
-    </form>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+    </style>
 
-    <?php
-    if (isset($_POST["Accounts"])) {
-    ?>
+    <table>
+        <tr>
+            <th>Account</th>
+            <th>Balance</th>
+        </tr>
 
-        <style>
-            table, th, td {
-                border: 1px solid black;
-                border-collapse: collapse;
-            }
-        </style>
-
-        <table>
-            <tr>
-                <th>Account</th>
-                <th>Balance</th>
-            </tr>
-
-            <?php
+        <?php
             foreach ($accounts as $row) {
                 echo "<tr>";
                 echo "<td>" . htmlspecialchars($row[0]) . "</td>";
                 echo "<td>" . htmlspecialchars($row[1]) . "</td>";
                 echo "</tr>";
             }
-            ?>
+        ?>
 
-        </table>
-
-    <?php
-    }
-    ?>
+    <  /table>
 
 </body>
 </html>
-<?php
-    if (isset($_POST["Transfer"])) {
-        $transfer = display_transfer_form($_SESSION["username"]);
-    }
-?>
