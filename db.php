@@ -1,8 +1,7 @@
 <?php
 //return number of rows matching the given user and passwd.
 function connectDB() {
-    $config = parse_ini_file("/local/my_web_files/albertw/db.ini"); //TODO: Read note above
-    $dbh = new PDO($config['dsn'], $config['username'], $config['password']);
+    $config = parse_ini_file(getenv("DB_INI") ?: __DIR__ . "/db.ini");    $dbh = new PDO($config['dsn'], $config['username'], $config['password']);
     $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     return $dbh;
 }

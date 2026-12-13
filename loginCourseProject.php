@@ -9,9 +9,10 @@
         if (authenticate($_POST["username"], $_POST["password"]) == 1) {
 
             $_SESSION["username"] = $_POST["username"];
+            $_SESSION["role"] = "customer";
             session_regenerate_id();
 
-            header("Location: https://classdb.it.mtu.edu/~albertw/cust_main.php");
+            header("Location: cust_main.php");
             exit;
         } else {
             echo "<p style='color:red'>";
@@ -38,10 +39,17 @@
     }
     if (isset($_POST["Employee_Login"])) {
         if(employeeAuthenticate($_POST["username"], $_POST["password"]) == 1) {
+            $check = connectDB()->prepare("SELECT Must_reset_pw FROM Employee WHERE username = ?");
+            $check->execute([$_POST["username"]]);
+            if ($check->fetchColumn() == 1) {
+                echo "<p style='color:red'>First login: set a new password using Employee Change Password below, then log in again.</p>";
+            } else {
             $_SESSION["username"] = $_POST["username"];
+            $_SESSION["role"] = "employee";
             session_regenerate_id();
-            header("Location: https://classdb.it.mtu.edu/~albertw/emp_main.php");
+            header("Location: emp_main.php");
             exit;
+            }
         } else {
             echo "<p style='color:red'>";
             echo "incorrect username or password on employee login</p>";

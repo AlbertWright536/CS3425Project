@@ -92,6 +92,10 @@ if(isset($_POST["showOrders"])) {
     </form>
 <?php
 
+    if (($_SESSION["role"] ?? "") === "customer") {
+        echo "<p><a href='cart.php'>View cart</a> | <a href='orders.php'>My orders</a></p>";
+    }
+
 //<img src="$row[image_link]" alt = "Image Not Available" width="250">
     $products = filterProducts($_POST['category'] ?? null, $_POST['name'] ?? null);
     echo "<table border='1'>";
@@ -107,6 +111,12 @@ if(isset($_POST["showOrders"])) {
                 //echo "<td>" . htmlspecialchars($row['image_link']) . "</td>";
                 
                 echo "<td>" . htmlspecialchars($row['category_name']) . "</td>";
+                if (($_SESSION["role"] ?? "") === "customer") {
+                    echo "<td><form method='post' action='cart.php'>"
+                       . "<input type='hidden' name='product_id' value='" . htmlspecialchars($row['product_id']) . "'>"
+                       . "<input type='number' name='quantity' value='1' min='1'>"
+                       . "<input type='submit' name='add' value='Add to Cart'></form></td>";
+                }
                 echo "</tr>";
             }
             echo "</table>";

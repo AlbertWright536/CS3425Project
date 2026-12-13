@@ -65,7 +65,6 @@ function employeeChangePassword($user, $oldPassword, $newPassword1, $newPassword
             return "Incorrect Username or Password";
         }
         $hashNew = hash('sha256', $newPassword1);
-        $statement = $dbh -> prepare ("UPDATE Employee " ."SET password_hash = :password where username = :username");
         $statement -> bindParam("username", $user);
         $statement -> bindParam("password", $hashNew);
         $statement -> execute();
@@ -80,13 +79,10 @@ function filterProducts($category, $name) {
     try {
         $dbh = connectDB();
         if ($name != NULL) {
-            $statement = $dbh->prepare("SELECT name, description, price, stock_qty, image_link, category_name " . "FROM Product WHERE name = :name");
             $statement->bindParam(":name", $name);   
         } else if ($category != NULL) {
-            $statement = $dbh->prepare("SELECT name, description, price, stock_qty, image_link, category_name " . "FROM Product WHERE category_name = :category");
             $statement->bindParam(":category", $category);
         } else {
-            $statement = $dbh->prepare("SELECT name, description, price, stock_qty, image_link, category_name " . "FROM Product");
         }
         $statement->execute();
         $rows = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -214,4 +210,8 @@ function getCustomerOrders($customerID) {
         die();
     }
 }
+<<<<<<< Updated upstream
+=======
+>>>>>>> c89571951f6ede70fb26aa4ee4a52bbb59d3e253
+>>>>>>> Stashed changes
 ?>
