@@ -131,7 +131,7 @@ if (isset($_POST["change_price"])) {
     <br>
     <form action = "emp_main.php" method = "post">
         Product ID<br>
-        <input type = "text" name = "productID">
+        <input type = "text" name = "productID"><br>
         <input type = "submit" name = "see_history" value = "See Product History">
     </form>
     <br>
@@ -140,7 +140,7 @@ if (isset($_POST["change_price"])) {
     <br>
     <form action = "emp_main.php" method = "post">
         Order ID<br>
-        <input type = "text" name = "orderID">
+        <input type = "text" name = "orderID"><br>
         <input type = "submit" name = "see_order_history" value = "See Order History">
     </form>
     <br>
@@ -151,7 +151,7 @@ if (isset($_POST["change_price"])) {
         Product ID<br>
         <input type = "text" name = "productID" required>
         New Stock Quantity<br>
-        <input type = "text" name = "newStock" required>
+        <input type = "text" name = "newStock" required><br>
         <input type = "submit" name = "change_stock" value = "Change Stock">
     </form>
 
@@ -161,7 +161,7 @@ if (isset($_POST["change_price"])) {
         Product ID<br>
         <input type = "text" name = "productID" required>
         New Price<br>
-        <input type = "text" name = "newPrice" required>
+        <input type = "text" name = "newPrice" required><br>
         <input type = "submit" name = "change_price" value = "Change Price">
     </form>
     <br>
