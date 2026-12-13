@@ -48,7 +48,7 @@
 ?>
 <html>
     <body>
-        <div align="center">
+        <div align="left">
             <form action="loginCourseProject.php" method ="post">
                 Login <br>
                 username:

@@ -1,4 +1,8 @@
 <?php
+if (!isset($_SESSION["username"])) {
+    header("Location: https://classdb.it.mtu.edu/~albertw/loginCourseProject.php");
+    exit;
+}
 ?>
 
 <html>
