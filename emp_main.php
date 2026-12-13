@@ -132,7 +132,7 @@ if (isset($_POST["change_price"])) {
     <form action = "emp_main.php" method = "post">
         Product ID<br>
         <input type = "text" name = "productID">
-        <input type = "submit" name = "see_history" value = "See History">
+        <input type = "submit" name = "see_history" value = "See Product History">
     </form>
     <br>
 

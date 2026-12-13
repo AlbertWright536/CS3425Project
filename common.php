@@ -143,4 +143,26 @@ function updateProductStock($productID, $newStock, $employeeID, $customerID) {
         die();
     }
 }
+
+function updateProductPrice($productID, $newPrice, $employeeID) {
+    try {
+        $dbh = connectDB();
+        $statement = $dbh->prepare("UPDATE Product SET price = :newPrice WHERE product_id = :product_id");
+        $statement->bindParam(":newPrice", $newPrice);
+        $statement->bindParam(":product_id", $productID);
+        $result = $statement->execute();
+
+        $statement = $dbh->prepare("INSERT INTO ProductHistory (product_id, action_type, change_value, employee_id) VALUES (:product_id, 'Price Update', :change_value, :employee_id)");
+        $statement->bindParam(":product_id", $productID);
+        $statement->bindParam(":change_value", $newPrice);
+        $statement->bindParam(":employee_id", $employeeID);
+        $result = $statement->execute();
+        
+        $dbh = null;
+        return 1;
+    }catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
 ?>
