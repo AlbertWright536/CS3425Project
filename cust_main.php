@@ -17,7 +17,34 @@ if(isset($_POST["login"])) {
     header("Location: loginCourseProject.php");
     exit;
 }
-
+if(isset($_POST["showOrders"])) {
+    if (!isset($_SESSION["username"])) {
+        echo "<p style='color:red'>";
+        echo "You must be logged in to view your orders.</p>";
+    } else {
+        $customerID = getCustomerID($_SESSION["username"]);
+        $orders = getCustomerOrders($customerID);
+        if (count($orders) > 0) {
+            echo "<table border='1'>";
+            echo "<tr><th>Order ID</th><th>Product ID</th><th>Product Name</th><th>Quantity</th><th>Price</th><th>order_date</th><th>status</th><th>Total Cost</th></tr>";
+            foreach ($orders as $row) {
+                echo "<tr>";
+                echo "<td>" . htmlspecialchars($row['order_id']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['product_id']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['name']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['quantity']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['price']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['order_date']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['status']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['total_amount']) . "</td>";
+                echo "</tr>";
+            }
+            echo "</table>";
+        } else {
+            echo "No orders found for customer ID: " . htmlspecialchars($customerID);
+        }
+    }
+}
 ?>
 
 <html>
@@ -58,6 +85,10 @@ if(isset($_POST["login"])) {
         <input type = "text" name = "category" placeholder = "Enter category to filter by">
         <input type = "text" name = "name" placeholder = "Enter name to filter by">
         <input type = "submit" name = "filter" value = "Filter">
+    </form>
+
+    <form action = "cust_main.php" method = "post">
+        <input type = "submit" name = "showOrders" value = "Show My Orders">
     </form>
 <?php
 

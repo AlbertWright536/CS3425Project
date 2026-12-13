@@ -165,4 +165,53 @@ function updateProductPrice($productID, $newPrice, $employeeID) {
         die();
     }
 }
+
+function getCustomerID($username) {
+    try {
+        $dbh = connectDB();
+        $statement = $dbh->prepare("SELECT customer_id FROM Customer WHERE username = :username");
+        $statement->bindParam(":username", $username);
+        $result = $statement->execute();
+
+        $row = $statement->fetch(PDO::FETCH_ASSOC);
+        $dbh = null;
+        return $row['customer_id'];
+    }catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
+
+
+function getEmployeeID($username) {
+    try {
+        $dbh = connectDB();
+        $statement = $dbh->prepare("SELECT employee_id FROM Employee WHERE username = :username");
+        $statement->bindParam(":username", $username);
+        $result = $statement->execute();
+
+        $row = $statement->fetch(PDO::FETCH_ASSOC);
+        $dbh = null;
+        return $row['employee_id'];
+    }catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
+
+function getCustomerOrders($customerID) {
+    try {
+        $dbh = connectDB();
+        $statement = $dbh->prepare("SELECT * FROM Orders NATURAL JOIN Contain NATURAL JOIN Product WHERE customer_id = :customer_id");
+        $statement->bindParam(":customer_id", $customerID);
+        $result = $statement->execute();
+
+        $rows = $statement->fetchAll(PDO::FETCH_ASSOC);
+        $dbh = null;
+        return $rows;
+    }catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
 ?>

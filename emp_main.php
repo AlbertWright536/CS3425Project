@@ -80,11 +80,7 @@ if (isset($_POST["see_order_history"])) {
 if (isset($_POST["change_stock"])) {
     $productID = $_POST["productID"];
     $newStock = $_POST["newStock"];
-    $dbh = connectDB();
-    $statement = $dbh->prepare("SELECT employee_id FROM Employee WHERE username = :username");
-    $statement->bindParam(":username", $_SESSION["username"]);
-    $statement->execute();
-    $employeeID = $statement->fetchColumn();
+    $employeeID = getEmployeeID($_SESSION["username"]);
     updateProductStock($productID, $newStock, $employeeID, NULL);
 
     if (updateProductStock($productID, $newStock, $employeeID, NULL) == 1) {
@@ -149,7 +145,7 @@ if (isset($_POST["change_price"])) {
     <br>
     <form action = "emp_main.php" method = "post">
         Product ID<br>
-        <input type = "text" name = "productID" required>
+        <input type = "text" name = "productID" required><br>
         New Stock Quantity<br>
         <input type = "text" name = "newStock" required><br>
         <input type = "submit" name = "change_stock" value = "Change Stock">
@@ -159,7 +155,7 @@ if (isset($_POST["change_price"])) {
     <br>
     <form action = "emp_main.php" method = "post">
         Product ID<br>
-        <input type = "text" name = "productID" required>
+        <input type = "text" name = "productID" required><br>
         New Price<br>
         <input type = "text" name = "newPrice" required><br>
         <input type = "submit" name = "change_price" value = "Change Price">
