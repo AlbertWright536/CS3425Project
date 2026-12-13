@@ -65,7 +65,7 @@ function employeeChangePassword($user, $oldPassword, $newPassword1, $newPassword
             return "Incorrect Username or Password";
         }
         $hashNew = hash('sha256', $newPassword1);
-        $statement = $dbh -> prepare ("UPDATE Employee " ."SET password_hash = :password where username = :username");
+        $statement = $dbh -> prepare ("UPDATE Employee " ."SET password_hash = :password, Must_reset_pw = 0 where username = :username");
         $statement -> bindParam("username", $user);
         $statement -> bindParam("password", $hashNew);
         $statement -> execute();
@@ -80,13 +80,13 @@ function filterProducts($category, $name) {
     try {
         $dbh = connectDB();
         if ($name != NULL) {
-            $statement = $dbh->prepare("SELECT name, description, price, stock_qty, image_link, category_name " . "FROM Product WHERE name = :name");
+            $statement = $dbh->prepare("SELECT product_id, name, description, price, stock_qty, image_link, category_name " . "FROM Product WHERE name = :name AND discontinued = 0");
             $statement->bindParam(":name", $name);   
         } else if ($category != NULL) {
-            $statement = $dbh->prepare("SELECT name, description, price, stock_qty, image_link, category_name " . "FROM Product WHERE category_name = :category");
+            $statement = $dbh->prepare("SELECT product_id, name, description, price, stock_qty, image_link, category_name " . "FROM Product WHERE category_name = :category AND discontinued = 0");
             $statement->bindParam(":category", $category);
         } else {
-            $statement = $dbh->prepare("SELECT name, description, price, stock_qty, image_link, category_name " . "FROM Product");
+            $statement = $dbh->prepare("SELECT product_id, name, description, price, stock_qty, image_link, category_name " . "FROM Product WHERE discontinued = 0");
         }
         $statement->execute();
         $rows = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -113,6 +113,8 @@ function orderHistory($orderID) {
         die();
     }
 }
+<<<<<<< HEAD
+=======
 
 function updateProductStock($productID, $newStock, $employeeID, $customerID) {
     try {
@@ -214,4 +216,8 @@ function getCustomerOrders($customerID) {
         die();
     }
 }
+<<<<<<< Updated upstream
+=======
+>>>>>>> c89571951f6ede70fb26aa4ee4a52bbb59d3e253
+>>>>>>> Stashed changes
 ?>

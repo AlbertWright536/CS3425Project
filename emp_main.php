@@ -13,8 +13,8 @@ if (isset($_POST["logout"])) {
     exit;
 }
 
-if (!isset($_SESSION["username"])) {
-    header("Location: https://classdb.it.mtu.edu/~albertw/loginCourseProject.php");
+if (($_SESSION["role"] ?? "") !== "employee") {
+    header("Location: loginCourseProject.php");
     exit;
 }
 
@@ -77,39 +77,37 @@ if (isset($_POST["see_order_history"])) {
     }
 }
 //add isset for new stock and new price
+<<<<<<< HEAD
+if (isset($_POST["change_stock"]) || isset($_POST["change_price"])) {
+    try {
+        $dbh = connectDB();
+        $s = $dbh->prepare("SELECT employee_id FROM Employee WHERE username = ?");
+        $s->execute([$_SESSION["username"]]);
+        $employeeID = $s->fetchColumn();
+=======
 if (isset($_POST["change_stock"])) {
     $productID = $_POST["productID"];
     $newStock = $_POST["newStock"];
     $employeeID = getEmployeeID($_SESSION["username"]);
     updateProductStock($productID, $newStock, $employeeID, NULL);
+>>>>>>> c89571951f6ede70fb26aa4ee4a52bbb59d3e253
 
-    if (updateProductStock($productID, $newStock, $employeeID, NULL) == 1) {
-        echo "<p style='color:green'>";
-        echo "stock updated successfully</p>";
-    } else {
-        echo "<p style='color:red'>";
-        echo "failed to update stock</p>";
+
+
+        if (isset($_POST["change_stock"])) {
+            $s = $dbh->prepare("CALL restock_product(?, ?, ?)");
+            $value = $_POST["newStock"];
+        } else {
+            $s = $dbh->prepare("CALL update_product_price(?, ?, ?)");
+            $value = $_POST["newPrice"];
+        }
+        $s->execute([$employeeID, $_POST["productID"], $value]);
+        echo "<p style='color:green'>updated successfully</p>";
+    } catch (PDOException $e) {
+        echo "<p style='color:red'>" . htmlspecialchars($e->getMessage()) . "</p>";
     }
 }
 
-if (isset($_POST["change_price"])) {
-    $productID = $_POST["productID"];
-    $newPrice = $_POST["newPrice"];
-    $dbh = connectDB();
-    $statement = $dbh->prepare("SELECT employee_id FROM Employee WHERE username = :username");
-    $statement->bindParam(":username", $_SESSION["username"]);
-    $statement->execute();
-    $employeeID = $statement->fetchColumn();
-    updateProductPrice($productID, $newPrice, $employeeID);
-
-    if (updateProductPrice($productID, $newPrice, $employeeID) == 1) {
-        echo "<p style='color:green'>";
-        echo "price updated successfully</p>";
-    } else {
-        echo "<p style='color:red'>";
-        echo "failed to update price</p>";
-    }
-}
 
 ?>
 <html>
