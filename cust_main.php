@@ -60,6 +60,8 @@ if(isset($_POST["login"])) {
         <input type = "submit" name = "filter" value = "Filter">
     </form>
 <?php
+
+//<img src="$row[image_link]" alt = "Image Not Available" width="250">
     $products = filterProducts($_POST['category'] ?? null, $_POST['name'] ?? null);
     echo "<table border='1'>";
             echo "<tr><th>Product Name</th><th>Description</th><th>Price</th><th>Stock</th><th>Image</th><th>Category</th></tr>";
@@ -69,7 +71,10 @@ if(isset($_POST["login"])) {
                 echo "<td>" . htmlspecialchars($row['description']) . "</td>";
                 echo "<td>" . htmlspecialchars($row['price']) . "</td>";
                 echo "<td>" . htmlspecialchars($row['stock_qty']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['image_link']) . "</td>";
+                
+                echo "<td>" . "<img src='" . htmlspecialchars($row['image_link']) . "' alt='Image Not Available' width='250'>" . "</td>";
+                //echo "<td>" . htmlspecialchars($row['image_link']) . "</td>";
+                
                 echo "<td>" . htmlspecialchars($row['category_name']) . "</td>";
                 echo "</tr>";
             }
