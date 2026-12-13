@@ -47,6 +47,15 @@
             echo "incorrect username or password on employee login</p>";
         }
     }
+    if (isset($_POST["employee_change_password"])) {
+        if (employeeChangePassword($_POST["username"], $_POST["password"], $_POST["new_password"], $_POST["confirm_new_password"]) == 1) {
+            echo "<p style='color:green'>";
+            echo "password changed</p>";
+        } else {
+            echo "<p style='color:red'>";
+            echo "unable to change password</p>";
+        }
+    }
     
 ?>
 <html>
@@ -103,6 +112,20 @@
                 Password: 
                 <input type = "password" name = "password" required> <br>
                 <input type = "submit" name = "Employee_Login" value = "Employee_Login">
+            </form>
+            <br>
+            <br>
+            <form action="loginCourseProject.php" method = "post">
+                Employee Change Password <br>
+                Username:
+                <input type = "text" name ="username" required><br>     
+                Original Password:
+                <input type="password" name="password" required><br>
+                New Password
+                <input type="password" name="new_password" required><br>       
+                Confirm New Password
+                <input type="password" name="confirm_new_password" required><br>
+                <input type="submit" name="employee_change_password" value="employee_change_password">
             </form>
         </div>    
     </body>

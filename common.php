@@ -35,7 +35,7 @@ function addEmployee($user, $passwd, $email) {
 function productHistory($productID) {
     try {
         $dbh = connectDB();
-        $statement = $dbh->prepare("SELECT * FROM Product_History WHERE product_id = :product_id");
+        $statement = $dbh->prepare("SELECT * FROM ProductHistory WHERE product_id = :product_id");
         $statement->bindParam(":product_id", $productID);
         $result = $statement->execute();
 
@@ -43,6 +43,34 @@ function productHistory($productID) {
         $dbh = null;
         return $rows;
     }catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
+
+function employeeChangePassword($user, $oldPassword, $newPassword1, $newPassword2) {
+    try {
+        $dbh = connectDB();
+        if ($newPassword1 != $newPassword2) {
+            return "Passwords do not match";
+        }
+        
+        $hashed = hash('sha256', $oldPassword);
+        $statement = $dbh -> prepare ("SELECT count(*) FROM Employee " . "where username = :username and password_hash = :password");
+        $statement -> bindParam("username", $user);
+        $statement -> bindParam("password", $hashed);
+        $result = $statement -> execute();
+        $test = $statement -> fetchColumn();
+        if ($test != 1) {
+            return "Incorrect Username or Password";
+        }
+        $hashNew = hash('sha256', $newPassword1);
+        $statement = $dbh -> prepare ("UPDATE Employee " ."SET password_hash = :password where username = :username");
+        $statement -> bindParam("username", $user);
+        $statement -> bindParam("password", $hashNew);
+        $statement -> execute();
+        return 1;
+    } catch (PDOException $e) {
         print "Error!" . $e->getMessage() . "<br/>";
         die();
     }

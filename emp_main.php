@@ -1,23 +1,34 @@
-<html>
-<body>
+
 <?php
 
 require_once "db.php";
 require_once "common.php";
 
 session_start();
+?>
+<html>
+<body>
+    <form method="post">
+        <p align="right">
+            <input type="submit" value="logout" name="logout">
+        </p>
+    </form>
 
+    <p>
+        Employee Access Page<br>
+    </p>
+<?php
 if (!isset($_SESSION["username"])) {
     header("Location: https://classdb.it.mtu.edu/~albertw/loginCourseProject.php");
     exit;
 }
-if (($_POST["see_history"])) {
+if (isset($_POST["see_history"])) {
     if(isset($_POST["productID"])) {
         $productID = $_POST["productID"];
         $history = productHistory($productID);
         if (count($history) > 0) {
             echo "<table border='1'>";
-            echo "<tr><th>Product ID</th><th>Change Date</th><th>Change Type</th><th>Changed By</th></tr>";
+            echo "<tr><th>Change Time</th><th>Product ID</th><th>Action Type</th><th>old Price</th><th>new Price</th><th>old Stock</th><th>new Stock</th><th>Customer ID</th><th>Employee ID</th><th>Order ID</th></tr>";
             foreach ($history as $row) {
                 echo "<tr>";
                 echo "<td>" . htmlspecialchars($row['change_time']) . "</td>";
@@ -46,12 +57,12 @@ if (($_POST["see_history"])) {
 
 
 
-    See Product History<br>
+    See Product History
     <br>
     <form action = "emp_main.php" method = "post">
         Product ID<br>
         <input type = "text" name = "productID">
-        <input type = "submit" name = "submit" value = "see_history">
+        <input type = "submit" name = "see_history" value = "See History">
     </form>
     <br>
 
