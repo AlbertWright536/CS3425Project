@@ -77,7 +77,7 @@ if (isset($_POST["see_order_history"])) {
     }
 }
 //add isset for new stock and new price
-if (isset($_POST["change_stock"]) && isset($_POST["productID"]) && isset($_POST["newStock"])) {
+if (isset($_POST["change_stock"])) {
     $productID = $_POST["productID"];
     $newStock = $_POST["newStock"];
     $dbh = connectDB();
@@ -93,6 +93,25 @@ if (isset($_POST["change_stock"]) && isset($_POST["productID"]) && isset($_POST[
     } else {
         echo "<p style='color:red'>";
         echo "failed to update stock</p>";
+    }
+}
+
+if (isset($_POST["change_price"])) {
+    $productID = $_POST["productID"];
+    $newPrice = $_POST["newPrice"];
+    $dbh = connectDB();
+    $statement = $dbh->prepare("SELECT employee_id FROM Employee WHERE username = :username");
+    $statement->bindParam(":username", $_SESSION["username"]);
+    $statement->execute();
+    $employeeID = $statement->fetchColumn();
+    updateProductPrice($productID, $newPrice, $employeeID);
+
+    if (updateProductPrice($productID, $newPrice, $employeeID) == 1) {
+        echo "<p style='color:green'>";
+        echo "price updated successfully</p>";
+    } else {
+        echo "<p style='color:red'>";
+        echo "failed to update price</p>";
     }
 }
 
@@ -130,9 +149,9 @@ if (isset($_POST["change_stock"]) && isset($_POST["productID"]) && isset($_POST[
     <br>
     <form action = "emp_main.php" method = "post">
         Product ID<br>
-        <input type = "text" name = "productID">
+        <input type = "text" name = "productID" required>
         New Stock Quantity<br>
-        <input type = "text" name = "newStock">
+        <input type = "text" name = "newStock" required>
         <input type = "submit" name = "change_stock" value = "Change Stock">
     </form>
 
@@ -140,9 +159,9 @@ if (isset($_POST["change_stock"]) && isset($_POST["productID"]) && isset($_POST[
     <br>
     <form action = "emp_main.php" method = "post">
         Product ID<br>
-        <input type = "text" name = "productID">
+        <input type = "text" name = "productID" required>
         New Price<br>
-        <input type = "text" name = "newPrice">
+        <input type = "text" name = "newPrice" required>
         <input type = "submit" name = "change_price" value = "Change Price">
     </form>
     <br>
