@@ -2,34 +2,80 @@
 require_once "db.php";
 require_once "common.php";
 
-//session_start();
+session_start();
 
-if (!isset($_SESSION["username"])) {
-    
-}
+
 
 if (isset($_POST["logout"])) {
     session_unset();
     session_destroy();
 
-    header("Location: login.php");
+    header("Location: loginCourseProject.php");
     exit;
 }
+if(isset($_POST["login"])) {
+    header("Location: loginCourseProject.php");
+    exit;
+}
+
 ?>
 
 <html>
 <body>
+    <?php
+    //if logged in, option to log out
+    if (isset($_SESSION["username"])) {
+        ?>
+        <form method="post">
+            <p align="right">
+                <input type="submit" value="logout" name="logout">
+            </p>
+        </form>
+    <?php
+    } 
+    ?>
 
-    <form method="post">
-        <p align="right">
-            <input type="submit" value="logout" name="logout">
-        </p>
-    </form>
+    <?php
+    // if not loggin in, option to log in 
+    if (!isset($_SESSION["username"])) {
+        ?>
+        You are currently not logged in.
+
+        <form method="post">
+            <p align="right">
+                <input type="submit" value="login" name="login">
+            </p>
+        </form>
+    <?php
+    }
+    ?>
 
     <p>
         Welcome to our online store! <br>
+        You'll find our inventory below<br>
     </p>
+    <form action = "cust_main.php" method = "post">
+        <input type = "text" name = "category" placeholder = "Enter category to filter by">
+        <input type = "text" name = "name" placeholder = "Enter name to filter by">
+        <input type = "submit" name = "filter" value = "Filter">
+    </form>
+<?php
+    $products = filterProducts($_POST['category'] ?? null, $_POST['name'] ?? null);
+    echo "<table border='1'>";
+            echo "<tr><th>Product Name</th><th>Description</th><th>Price</th><th>Stock</th><th>Image</th><th>Category</th></tr>";
+            foreach ($products as $row) {
+                echo "<tr>";
+                echo "<td>" . htmlspecialchars($row['name']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['description']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['price']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['stock_qty']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['image_link']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['category_name']) . "</td>";
+                echo "</tr>";
+            }
+            echo "</table>";
 
+?>
 
 </body>
 </html>

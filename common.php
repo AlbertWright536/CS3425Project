@@ -75,4 +75,26 @@ function employeeChangePassword($user, $oldPassword, $newPassword1, $newPassword
         die();
     }
 }
+
+function filterProducts($category, $name) {
+    try {
+        $dbh = connectDB();
+        if ($name != NULL) {
+            $statement = $dbh->prepare("SELECT name, description, price, stock_qty, image_link, category_name " . "FROM Product WHERE name = :name");
+            $statement->bindParam(":name", $name);   
+        } else if ($category != NULL) {
+            $statement = $dbh->prepare("SELECT name, description, price, stock_qty, image_link, category_name " . "FROM Product WHERE category_name = :category");
+            $statement->bindParam(":category", $category);
+        } else {
+            $statement = $dbh->prepare("SELECT name, description, price, stock_qty, image_link, category_name " . "FROM Product");
+        }
+        $statement->execute();
+        $rows = $statement->fetchAll(PDO::FETCH_ASSOC);
+        $dbh = null;
+        return $rows;
+    } catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
 ?>

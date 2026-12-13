@@ -5,6 +5,13 @@ require_once "db.php";
 require_once "common.php";
 
 session_start();
+if (isset($_POST["logout"])) {
+    session_unset();
+    session_destroy();
+
+    header("Location: loginCourseProject.php");
+    exit;
+}
 ?>
 <html>
 <body>
