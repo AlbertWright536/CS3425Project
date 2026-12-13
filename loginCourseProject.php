@@ -1,6 +1,7 @@
 <?php
     
     require_once "db.php";
+    require_once "common.php";
 
     session_start();
     if (isset($_POST["login"])) {
@@ -8,12 +9,13 @@
         if (authenticate($_POST["username"], $_POST["password"]) == 1) {
 
             $_SESSION["username"] = $_POST["username"];
-            
+            session_regenerate_id();
+
             header("Location: https://classdb.it.mtu.edu/~albertw/cust_main.php");
             exit;
         } else {
             echo "<p style='color:red'>";
-            echo "incorrect username and password</p>";
+            echo "incorrect username or password on login</p>";
         }
     }
     if (isset($_POST["create_new_account"])){
@@ -37,11 +39,12 @@
     if (isset($_POST["Employee_Login"])) {
         if(employeeAuthenticate($_POST["username"], $_POST["password"]) == 1) {
             $_SESSION["username"] = $_POST["username"];
+            session_regenerate_id();
             header("Location: https://classdb.it.mtu.edu/~albertw/emp_main.php");
             exit;
         } else {
             echo "<p style='color:red'>";
-            echo "incorrect username and password</p>";
+            echo "incorrect username or password on employee login</p>";
         }
     }
     
@@ -94,7 +97,7 @@
             <br>
             <br>
             <form action="loginCourseProject.php" method = "post">
-                Employee Login
+                Employee Login <br>
                 Username: 
                 <input type = "text" name = "username" required> <br>
                 Password: 
