@@ -77,20 +77,12 @@ if (isset($_POST["see_order_history"])) {
     }
 }
 //add isset for new stock and new price
-<<<<<<< HEAD
-if (isset($_POST["change_stock"]) || isset($_POST["change_price"])) {
-    try {
-        $dbh = connectDB();
-        $s = $dbh->prepare("SELECT employee_id FROM Employee WHERE username = ?");
-        $s->execute([$_SESSION["username"]]);
-        $employeeID = $s->fetchColumn();
-=======
 if (isset($_POST["change_stock"])) {
+    try {
     $productID = $_POST["productID"];
     $newStock = $_POST["newStock"];
     $employeeID = getEmployeeID($_SESSION["username"]);
     updateProductStock($productID, $newStock, $employeeID, NULL);
->>>>>>> c89571951f6ede70fb26aa4ee4a52bbb59d3e253
 
 
 

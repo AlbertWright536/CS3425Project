@@ -86,10 +86,6 @@ if(isset($_POST["showOrders"])) {
         <input type = "text" name = "name" placeholder = "Enter name to filter by">
         <input type = "submit" name = "filter" value = "Filter">
     </form>
-
-    <form action = "cust_main.php" method = "post">
-        <input type = "submit" name = "showOrders" value = "Show My Orders">
-    </form>
 <?php
 
     if (($_SESSION["role"] ?? "") === "customer") {

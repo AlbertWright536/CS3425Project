@@ -113,8 +113,8 @@ function orderHistory($orderID) {
         die();
     }
 }
-<<<<<<< HEAD
-=======
+//<<<<<<< HEAD
+//=======
 
 function updateProductStock($productID, $newStock, $employeeID, $customerID) {
     try {
@@ -216,8 +216,8 @@ function getCustomerOrders($customerID) {
         die();
     }
 }
-<<<<<<< Updated upstream
-=======
->>>>>>> c89571951f6ede70fb26aa4ee4a52bbb59d3e253
->>>>>>> Stashed changes
+//<<<<<<< Updated upstream
+//=======
+//>>>>>>> c89571951f6ede70fb26aa4ee4a52bbb59d3e253
+//>>>>>>> Stashed changes
 ?>
