@@ -97,4 +97,50 @@ function filterProducts($category, $name) {
         die();
     }
 }
+
+function orderHistory($orderID) {
+    try {
+        $dbh = connectDB();
+        $statement = $dbh->prepare("SELECT * FROM Orders NATURAL JOIN Contain NATURAL JOIN Product WHERE order_id = :order_id");
+        $statement->bindParam(":order_id", $orderID);
+        $result = $statement->execute();
+
+        $rows = $statement->fetchAll(PDO::FETCH_ASSOC);
+        $dbh = null;
+        return $rows;
+    }catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
+
+function updateProductStock($productID, $newStock, $employeeID, $customerID) {
+    try {
+        $dbh = connectDB();
+        $statement = $dbh->prepare("UPDATE Product SET stock_qty = :newStock WHERE product_id = :product_id");
+        $statement->bindParam(":newStock", $newStock);
+        $statement->bindParam(":product_id", $productID);
+        $result = $statement->execute();
+
+        if ($customerID == NULL) {
+            $statement = $dbh->prepare("INSERT INTO ProductHistory (product_id, action_type, change_value, employee_id) VALUES (:product_id, 'Stock Update', :change_value, :employee_id)");
+            $statement->bindParam(":product_id", $productID);
+            $statement->bindParam(":change_value", $newStock);
+            $statement->bindParam(":employee_id", $employeeID);
+        } else {
+            $statement = $dbh->prepare("INSERT INTO ProductHistory (product_id, action_type, change_value, employee_id, customer_id) VALUES (:product_id, 'Sale', :change_value, :employee_id, :customer_id)");
+            $statement->bindParam(":product_id", $productID);
+            $statement->bindParam(":change_value", $newStock);
+            $statement->bindParam(":employee_id", $employeeID);
+            $statement->bindParam(":customer_id", $customerID);
+        }
+        $result = $statement->execute();
+        
+        $dbh = null;
+        return 1;
+    }catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
 ?>

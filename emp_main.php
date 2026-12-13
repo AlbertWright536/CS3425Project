@@ -12,23 +12,12 @@ if (isset($_POST["logout"])) {
     header("Location: loginCourseProject.php");
     exit;
 }
-?>
-<html>
-<body>
-    <form method="post">
-        <p align="right">
-            <input type="submit" value="logout" name="logout">
-        </p>
-    </form>
 
-    <p>
-        Employee Access Page<br>
-    </p>
-<?php
 if (!isset($_SESSION["username"])) {
     header("Location: https://classdb.it.mtu.edu/~albertw/loginCourseProject.php");
     exit;
 }
+
 if (isset($_POST["see_history"])) {
     if(isset($_POST["productID"])) {
         $productID = $_POST["productID"];
@@ -58,18 +47,103 @@ if (isset($_POST["see_history"])) {
         echo "Please enter a product ID.";
     }
 }
+
+if (isset($_POST["see_order_history"])) {
+    if(isset($_POST["orderID"])) {
+        $orderID = $_POST["orderID"];
+        $history = orderHistory($orderID);
+        if (count($history) > 0) {
+            echo "<table border='1'>";
+            echo "<tr><th>Order ID</th><th>Product ID</th><th>Product Name</th><th>Quantity</th><th>Price</th><th>order_date</th><th>status</th><th>Total Cost</th><th>Customer ID</th></tr>";
+            foreach ($history as $row) {
+                echo "<tr>";
+                echo "<td>" . htmlspecialchars($row['order_id']) . "</td>";         
+                echo "<td>" . htmlspecialchars($row['product_id']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['name']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['quantity']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['price_at_order']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['order_date']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['status']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['total_amount']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['customer_id']) . "</td>";
+                echo "</tr>";
+            }
+            echo "</table>";
+        } else {
+            echo "No history found for order ID: " . htmlspecialchars($orderID);
+        }
+    } else {
+        echo "Please enter an order ID.";
+    }
+}
+//add isset for new stock and new price
+if (isset($_POST["change_stock"]) && isset($_POST["productID"]) && isset($_POST["newStock"])) {
+    $productID = $_POST["productID"];
+    $newStock = $_POST["newStock"];
+    $dbh = connectDB();
+    $statement = $dbh->prepare("SELECT employee_id FROM Employee WHERE username = :username");
+    $statement->bindParam(":username", $_SESSION["username"]);
+    $statement->execute();
+    $employeeID = $statement->fetchColumn();
+    updateProductStock($productID, $newStock, $employeeID, NULL);
+
+    if (updateProductStock($productID, $newStock, $employeeID, NULL) == 1) {
+        echo "<p style='color:green'>";
+        echo "stock updated successfully</p>";
+    } else {
+        echo "<p style='color:red'>";
+        echo "failed to update stock</p>";
+    }
+}
+
 ?>
+<html>
+<body>
+    <form method="post">
+        <p align="right">
+            <input type="submit" value="logout" name="logout">
+        </p>
+    </form>
 
-
-
-
-
+    <p>
+        Employee Access Page<br>
+    </p>
     See Product History
     <br>
     <form action = "emp_main.php" method = "post">
         Product ID<br>
         <input type = "text" name = "productID">
         <input type = "submit" name = "see_history" value = "See History">
+    </form>
+    <br>
+
+    See Order History
+    <br>
+    <form action = "emp_main.php" method = "post">
+        Order ID<br>
+        <input type = "text" name = "orderID">
+        <input type = "submit" name = "see_order_history" value = "See Order History">
+    </form>
+    <br>
+
+    Change Product Stock
+    <br>
+    <form action = "emp_main.php" method = "post">
+        Product ID<br>
+        <input type = "text" name = "productID">
+        New Stock Quantity<br>
+        <input type = "text" name = "newStock">
+        <input type = "submit" name = "change_stock" value = "Change Stock">
+    </form>
+
+    Change Product Price
+    <br>
+    <form action = "emp_main.php" method = "post">
+        Product ID<br>
+        <input type = "text" name = "productID">
+        New Price<br>
+        <input type = "text" name = "newPrice">
+        <input type = "submit" name = "change_price" value = "Change Price">
     </form>
     <br>
 
