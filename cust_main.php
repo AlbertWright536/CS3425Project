@@ -15,9 +15,6 @@ if (isset($_POST["logout"])) {
     header("Location: login.php");
     exit;
 }
-
-echo "Welcome " . htmlspecialchars($_SESSION["username"]);
-
 ?>
 
 <html>
@@ -33,29 +30,6 @@ echo "Welcome " . htmlspecialchars($_SESSION["username"]);
         Welcome to our online store! <br>
     </p>
 
-    <style>
-        table, th, td {
-            border: 1px solid black;
-            border-collapse: collapse;
-        }
-    </style>
-
-    <table>
-        <tr>
-            <th>Account</th>
-            <th>Balance</th>
-        </tr>
-
-        <?php
-            foreach ($accounts as $row) {
-                echo "<tr>";
-                echo "<td>" . htmlspecialchars($row[0]) . "</td>";
-                echo "<td>" . htmlspecialchars($row[1]) . "</td>";
-                echo "</tr>";
-            }
-        ?>
-
-    <  /table>
 
 </body>
 </html>

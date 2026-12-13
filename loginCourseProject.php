@@ -16,31 +16,45 @@
             echo "incorrect username and password</p>";
         }
     }
-    if (isset($_POST["create new account"])){
-        if (createNewAccount($_POST["username"], $_POST["password"], $_POST["confirm password"], $_POST["First Name"], $_POST["Last Name"], $_POST["email"], $_POST["shipping address"]) == 1){
-            echo "account created successfully";
+    if (isset($_POST["create_new_account"])){
+        if (createNewAccount($_POST["username"], $_POST["password"], $_POST["confirm_password"], $_POST["First_Name"], $_POST["Last_Name"], $_POST["email"], $_POST["shipping_address"]) == 1){
+            echo "<p style='color:green'>";
+            echo "account created successfully</p>";
         } else {
-            echo "account creation unsuccessful";
+            echo "<p style='color:red'>";
+            echo "account creation unsuccessful</p>";
         }
     }
-    if (isset($_POST["change password"])) {
-        if (changePassword($_POST["username"], $_POST["password"], $_POST["new password"], $_POST["confirm new password"]) == 1) {
-            echo "password changed";
+    if (isset($_POST["change_password"])) {
+        if (changePassword($_POST["username"], $_POST["password"], $_POST["new_password"], $_POST["confirm_new_password"]) == 1) {
+            echo "<p style='color:green'>";
+            echo "password changed</p>";
         } else {
-            echo "unable to change password";
+            echo "<p style='color:red'>";
+            echo "unable to change password</p>";
+        }
+    }
+    if (isset($_POST["Employee_Login"])) {
+        if(employeeAuthenticate($_POST["username"], $_POST["password"]) == 1) {
+            $_SESSION["username"] = $_POST["username"];
+            header("Location: https://classdb.it.mtu.edu/~albertw/emp_main.php");
+            exit;
+        } else {
+            echo "<p style='color:red'>";
+            echo "incorrect username and password</p>";
         }
     }
     
 ?>
 <html>
     <body>
-        <p>
+        <div align="left">
             <form action="loginCourseProject.php" method ="post">
                 Login <br>
                 username:
-                <input type="text" name="username"> <br>
+                <input type="text" name="username" required> <br>
                 password:
-                <input type="password" name="password"><br>
+                <input type="password" name="password" required><br>
                 <input type="submit" name="login" value="login">
             </form>
             <br>
@@ -48,34 +62,45 @@
             <form action="loginCourseProject.php" method = "post">
                 Create a New Account <br>
                 username:
-                <input type="text" name="username"> <br>
+                <input type="text" name="username" required> <br>
                 password:
-                <input type="password" name="password"><br>
+                <input type="password" name="password" required><br>
                 confirm password:
-                <input type="password" name="confirm password"><br>
+                <input type="password" name="confirm_password" required><br>
                 First Name:
-                <input type="text" name="First Name"><br>
+                <input type="text" name="First_Name" required><br>
                 Last Name:
-                <input type="text" name="Last Name"><br>
+                <input type="text" name="Last_Name" required><br>
                 Email:
-                <input type="text" name="email"><br>
+                <input type="text" name="email" required><br>
                 Shipping Address
-                <input type="text" name="shipping address"><br>
-                <input type="submit" name="create new account" value ="create new account">
+                <input type="text" name="shipping_address" required><br>
+                <input type="submit" name="create_new_account" value ="create_new_account">
             </form>
             <br>
             <br>
             <form action="loginCourseProject.php" method="post">
                 Change Your Password <br>
                 Username:
-                <input type = "text" name ="username"><br>     
+                <input type = "text" name ="username" required><br>     
                 Original Password:
-                <input type="password" name="password"><br>
+                <input type="password" name="password" required><br>
                 New Password
-                <input type="password" name="new password"><br>       
+                <input type="password" name="new_password" required><br>       
                 Confirm New Password
-                <input type="password" name="confirm new password"><br>
-                <input type="submit" name="change password" value="change password">  
-        </p>    
+                <input type="password" name="confirm_new_password" required><br>
+                <input type="submit" name="change_password" value="change_password">  
+            </form>
+            <br>
+            <br>
+            <form action="loginCourseProject.php" method = "post">
+                Employee Login
+                Username: 
+                <input type = "text" name = "username" required> <br>
+                Password: 
+                <input type = "password" name = "password" required> <br>
+                <input type = "submit" name = "Employee_Login" value = "Employee_Login">
+            </form>
+        </div>    
     </body>
 </html>
