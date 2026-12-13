@@ -67,7 +67,7 @@ function changePassword($user, $oldPassword, $newPassword1, $newPassword2) {
         }
         
         $hashed = hash('sha256', $oldPassword);
-        $statement = $dbh -> prepare ("SELECT count(*) FROM Customer" . "where username = :username and password_hash = :password");
+        $statement = $dbh -> prepare ("SELECT count(*) FROM Customer " . "where username = :username and password_hash = :password");
         $statement -> bindParam("username", $user);
         $statement -> bindParam("password", $hashed);
         $result = $statement -> execute();
@@ -76,7 +76,7 @@ function changePassword($user, $oldPassword, $newPassword1, $newPassword2) {
             return "Incorrect Username or Password";
         }
         $hashNew = hash('sha256', $newPassword1);
-        $statement = $dbh -> prepare ("UPDATE Customer SET password = :password" ."where username = :username");
+        $statement = $dbh -> prepare ("UPDATE Customer " ."SET password_hash = :password where username = :username");
         $statement -> bindParam("username", $user);
         $statement -> bindParam("password", $hashNew);
         $statement -> execute();
