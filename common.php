@@ -124,18 +124,18 @@ function updateProductStock($productID, $newStock, $employeeID, $customerID) {
         $statement->bindParam(":product_id", $productID);
         $result = $statement->execute();
 
-        if ($customerID == NULL) {
-            $statement = $dbh->prepare("INSERT INTO ProductHistory (product_id, action_type, change_value, employee_id) VALUES (:product_id, 'Stock Update', :change_value, :employee_id)");
-            $statement->bindParam(":product_id", $productID);
-            $statement->bindParam(":change_value", $newStock);
-            $statement->bindParam(":employee_id", $employeeID);
-        } else {
-            $statement = $dbh->prepare("INSERT INTO ProductHistory (product_id, action_type, change_value, employee_id, customer_id) VALUES (:product_id, 'Sale', :change_value, :employee_id, :customer_id)");
-            $statement->bindParam(":product_id", $productID);
-            $statement->bindParam(":change_value", $newStock);
-            $statement->bindParam(":employee_id", $employeeID);
-            $statement->bindParam(":customer_id", $customerID);
-        }
+        //if ($customerID == NULL) {
+         //   $statement = $dbh->prepare("INSERT INTO ProductHistory (product_id, action_type, change_value, employee_id) VALUES (:product_id, 'Stock Update', :change_value, :employee_id)");
+          //  $statement->bindParam(":product_id", $productID);
+           // $statement->bindParam(":change_value", $newStock);
+           // $statement->bindParam(":employee_id", $employeeID);
+        //} else {
+         //   $statement = $dbh->prepare("INSERT INTO ProductHistory (product_id, action_type, change_value, employee_id, customer_id) VALUES (:product_id, 'Sale', :change_value, :employee_id, :customer_id)");
+          //  $statement->bindParam(":product_id", $productID);
+           // $statement->bindParam(":change_value", $newStock);
+            //$statement->bindParam(":employee_id", $employeeID);
+           // $statement->bindParam(":customer_id", $customerID);
+        //}
         $result = $statement->execute();
         
         $dbh = null;
